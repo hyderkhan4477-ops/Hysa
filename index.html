@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Video Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  overflow:hidden;
+}
+
+#videoBox{
+  position:fixed;
+  inset:0;
+}
+
+#videoBox video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#clickLayer{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  cursor:pointer;
+}
+
+#spinner{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  color:white;
+  z-index:3;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="videoBox">
+  <video id="vid" muted playsinline autoplay>
+    <source src="https://files.catbox.moe/tpbwmo.mp4" type="video/mp4">
+  </video>
+
+  <div id="clickLayer"></div>
+  <div id="spinner">Loading...</div>
+</div>
+
+<script>
+
+const v = document.getElementById("vid");
+const spinner = document.getElementById("spinner");
+const clickLayer = document.getElementById("clickLayer");
+
+/* Hide spinner */
+v.addEventListener("loadeddata", () => {
+  spinner.style.display = "none";
+});
+
+/* 👇 APNE LINKS YAHAN DALO */
+const links = [
+  "https://www.effectivegatecpm.com/aehrdfb52y?key=baba01d2b691222b2cd63824e9e8445f",
+  "https://www.effectivegatecpm.com/prp77ut3?key=e81c584cb5604896cbafd5f6c9bb5621",
+  "https://www.effectivegatecpm.com/zznj0b0nm?key=800619e0e61c48e25b2a2f5f831715b1",
+  "https://www.effectivegatecpm.com/nvdrj7fkt1?key=06a6552ed14f748c4e5767c57c805765",
+  "https://www.effectivegatecpm.com/ddxf0yaig?key=e754a0c17bb17c6f7a8da81bdfa2d060",
+  "https://www.effectivegatecpm.com/eu4up8h59?key=b72c0812b921ff7e47d94caf28ce7148",
+  "https://www.effectivegatecpm.com/cskt6x4niq?key=5abc28ca8a6ab505046ab116eeee88fb",
+  "https://www.effectivegatecpm.com/bpwrgd7u?key=c79ec55c397b757f2374a723f219698f",
+  "https://www.effectivegatecpm.com/ghjru2x7hc?key=f2e278ac36ecb2c0354008f063da318e",
+  "https://www.effectivegatecpm.com/aehrdfb52y?key=baba01d2b691222b2cd63824e9e8445f"
+];
+
+/* Saved index load karo */
+let currentIndex = localStorage.getItem("linkIndex");
+
+if(currentIndex === null){
+  currentIndex = 0;
+}else{
+  currentIndex = parseInt(currentIndex);
+}
+
+clickLayer.addEventListener("click", () => {
+
+  if(currentIndex >= links.length){
+    localStorage.removeItem("linkIndex");
+    return;
+  }
+
+  localStorage.setItem("linkIndex", currentIndex + 1);
+
+  window.location.href = links[currentIndex];
+
+});
+
+</script>
+
+</body>
+</html>
